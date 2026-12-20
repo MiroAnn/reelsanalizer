@@ -3,3 +3,5 @@ site.tar.gz
 outputs/
 
 work/
+__pycache__/
+*.pyc

@@ -39,6 +39,14 @@ def top_targets():
         parts = sorted((ROOT / "data").glob("seed.part*.b64"))
         accounts = (json.loads(gzip.decompress(base64.b64decode(
             "".join(path.read_text() for path in parts)))) if parts else [])
+    other_files = sorted((ROOT / "data" / "other").glob("*.json"))
+    if other_files:
+        accounts += [json.loads(path.read_text()) for path in other_files]
+    else:
+        other_parts = sorted((ROOT / "data").glob("other.part*.b64"))
+        if other_parts:
+            accounts += json.loads(gzip.decompress(base64.b64decode(
+                "".join(path.read_text() for path in other_parts))))
     for data in accounts:
         if not isinstance(data, dict) or "reels" not in data:
             continue

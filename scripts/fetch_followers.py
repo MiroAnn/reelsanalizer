@@ -2,6 +2,8 @@
 """Fetch public follower counts for the current seed competitors."""
 import concurrent.futures
 import datetime as dt
+import base64
+import gzip
 import json
 import os
 from pathlib import Path
@@ -13,7 +15,14 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "config" / "followers.json"
 KEY_FILE = Path("/Users/ann/viral-tiktok-skills/.env")
 EXCLUDED = {row["handle"] for row in json.loads((ROOT / "config" / "excluded_competitors.json").read_text())["accounts"]}
-HANDLES = sorted(path.stem for path in (ROOT / "data").glob("*.json") if path.stem not in EXCLUDED)
+core_handles = {path.stem for path in (ROOT / "data").glob("*.json") if path.stem not in EXCLUDED}
+if not core_handles:
+    parts = sorted((ROOT / "data").glob("seed.part*.b64"))
+    if parts:
+        core_handles = {row["handle"] for row in json.loads(gzip.decompress(base64.b64decode(
+            "".join(path.read_text() for path in parts))))}
+HANDLES = sorted(core_handles | {row["handle"] for row in
+                                 json.loads((ROOT / "config" / "other_accounts.json").read_text())["accounts"]})
 
 
 def api_key():
