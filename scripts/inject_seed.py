@@ -9,6 +9,8 @@ source, data_dir, target = map(Path, sys.argv[1:])
 exclusions = data_dir.parent / "config" / "excluded_competitors.json"
 excluded_handles = ({row["handle"] for row in json.loads(exclusions.read_text())["accounts"]}
                     if exclusions.exists() else set())
+followers_file = data_dir.parent / "config" / "followers.json"
+followers = json.loads(followers_file.read_text()) if followers_file.exists() else {}
 sources = {path.name[:-5]: path for path in data_dir.glob("*.json")}
 for path in data_dir.glob("*.json.gz.b64"):
     sources.setdefault(path.name[:-12], path)
@@ -25,7 +27,11 @@ if sources:
         for row in data.get("reels", []):
             rows.append({key: row.get(key) for key in
                          ("id", "account", "date", "url", "views", "likes", "comments", "caption")})
-        accounts.append({"handle": data["handle"], "reels": rows})
+        account = {"handle": data["handle"], "reels": rows}
+        follower = followers.get(data["handle"], {})
+        account["followers"] = follower.get("count")
+        account["followers_updated_at"] = follower.get("updated_at")
+        accounts.append(account)
     payload = json.dumps(accounts, ensure_ascii=False, separators=(",", ":")).encode()
     packed = base64.b64encode(gzip.compress(payload, compresslevel=9)).decode()
 else:
@@ -36,6 +42,11 @@ else:
     payload = gzip.decompress(base64.b64decode(packed))
     accounts = json.loads(payload)
     accounts = [account for account in accounts if account["handle"] not in excluded_handles]
+    for account in accounts:
+        follower = followers.get(account["handle"])
+        if follower:
+            account["followers"] = follower.get("count")
+            account["followers_updated_at"] = follower.get("updated_at")
     if excluded_handles:
         payload = json.dumps(accounts, ensure_ascii=False, separators=(",", ":")).encode()
         packed = base64.b64encode(gzip.compress(payload, compresslevel=9)).decode()
