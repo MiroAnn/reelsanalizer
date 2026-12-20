@@ -24,6 +24,10 @@ SHEET = ROOT / "config" / "sheet_competitors.json"
 if SHEET.exists():
     sheet_handles = [row["handle"] for row in json.loads(SHEET.read_text())["accounts"]]
     HANDLES = list(dict.fromkeys(HANDLES + sheet_handles))
+EXCLUDED = ROOT / "config" / "excluded_competitors.json"
+if EXCLUDED.exists():
+    excluded_handles = {row["handle"] for row in json.loads(EXCLUDED.read_text())["accounts"]}
+    HANDLES = [handle for handle in HANDLES if handle not in excluded_handles]
 KEY_FILE = Path("/Users/ann/viral-tiktok-skills/.env")
 
 
