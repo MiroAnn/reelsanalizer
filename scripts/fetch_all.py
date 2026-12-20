@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Export public Instagram Reels for the competitor radar."""
+import concurrent.futures
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import statistics
+import time
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data"
+OUT.mkdir(exist_ok=True)
+SINCE = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+HANDLES = [
+    "dr_ales", "pavel_chetvertakov", "dr_hrabrova", "gj.pilates", "shumilova.fit",
+    "aidarbabaev", "cvforma", "dr.kirillplatonov", "rehabcentr.medsi",
+    "vash_semeyniy_vrach_gomel", "yanascolio", "instories.app", "dr.abdullaev.a",
+    "sergeyletunow", "vi.makarin", "dr__taanya", "drshrutik", "masha.blinova",
+]
+KEY_FILE = Path("/Users/ann/viral-tiktok-skills/.env")
+
+
+def api_key():
+    if os.getenv("SCRAPE_CREATORS_API_KEY"):
+        return os.environ["SCRAPE_CREATORS_API_KEY"]
+    for line in KEY_FILE.read_text().splitlines():
+        if line.split("=", 1)[0].strip() == "SCRAPE_CREATORS_API_KEY":
+            return line.split("=", 1)[1].strip().strip("\"'")
+    raise RuntimeError("Missing ScrapeCreators key")
+
+
+def clean(item, handle):
+    media = item.get("media") or item
+    stamp = media.get("taken_at")
+    if not stamp:
+        return None
+    caption = media.get("caption") or {}
+    if isinstance(caption, dict):
+        caption = caption.get("text") or ""
+    versions = media.get("video_versions") or []
+    return {
+        "id": str(media.get("pk") or media.get("id") or ""),
+        "account": handle,
+        "date": dt.datetime.fromtimestamp(int(stamp), dt.timezone.utc).isoformat(),
+        "url": media.get("url") or "",
+        "views": media.get("play_count"),
+        "likes": media.get("like_count"),
+        "comments": media.get("comment_count"),
+        "caption": caption,
+        "duration": media.get("video_duration"),
+        "video_url": versions[0].get("url") if versions else None,
+    }
+
+
+def fetch(handle, key):
+    path = OUT / f"{handle}.json"
+    if path.exists():
+        previous = json.loads(path.read_text())
+        if previous.get("complete"):
+            return previous
+    else:
+        previous = {}
+    all_rows = {x["id"]: x for x in previous.get("reels", [])}
+    cursor = previous.get("cursor")
+    pages = previous.get("pages", 0)
+    old_count = 0
+    seen = set()
+    error = None
+    for _ in range(150):
+        params = {"handle": handle}
+        if cursor:
+            params["max_id"] = cursor
+        try:
+            for attempt in range(4):
+                try:
+                    resp = requests.get(
+                        "https://api.scrapecreators.com/v1/instagram/user/reels",
+                        params=params, headers={"x-api-key": key}, timeout=90,
+                    )
+                    resp.raise_for_status()
+                    payload = resp.json()
+                    if not payload.get("success"):
+                        raise RuntimeError(str(payload.get("message") or payload.get("error")))
+                    break
+                except Exception:
+                    if attempt == 3:
+                        raise
+                    time.sleep(2 ** attempt)
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {str(exc)[:180]}"
+            break
+        batch = [clean(item, handle) for item in payload.get("items") or []]
+        batch = [row for row in batch if row and row["id"]]
+        for row in batch:
+            all_rows[row["id"]] = row
+        pages += 1
+        cursor = (payload.get("paging_info") or {}).get("max_id")
+        ordered = sorted(all_rows.values(), key=lambda row: row["date"], reverse=True)
+        old_count = sum(row["date"] < SINCE.isoformat() for row in ordered)
+        complete = bool(old_count >= 10 or not (payload.get("paging_info") or {}).get("more_available") or not cursor or not batch)
+        result = {"handle": handle, "complete": complete, "pages": pages,
+                  "cursor": cursor, "reels": ordered, "error": None}
+        path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+        if complete:
+            return result
+        if cursor in seen:
+            error = "Repeated cursor"
+            break
+        seen.add(cursor)
+    result = {"handle": handle, "complete": False, "pages": pages,
+              "cursor": cursor, "reels": sorted(all_rows.values(), key=lambda x: x["date"], reverse=True), "error": error}
+    path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    return result
+
+
+def main():
+    key = api_key()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
+        jobs = {pool.submit(fetch, h, key): h for h in HANDLES}
+        for job in concurrent.futures.as_completed(jobs):
+            result = job.result()
+            print(result["handle"], "pages", result["pages"], "reels", len(result["reels"]),
+                  "2026", sum(row["date"] >= SINCE.isoformat() for row in result["reels"]),
+                  "complete", result["complete"], "error", result["error"], flush=True)
+
+
+if __name__ == "__main__":
+    main()
