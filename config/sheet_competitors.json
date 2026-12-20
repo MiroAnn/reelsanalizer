@@ -1,0 +1,328 @@
+{
+  "source": "https://docs.google.com/spreadsheets/d/1TJdNrkzEURXYBbP--H91dCZ_Re073P_l0xor1bFVqgA/edit?gid=239893045",
+  "tab": "Блоги",
+  "accounts": [
+    {
+      "sheet_row": 4,
+      "segment": "Осанка",
+      "name": "Владимир Животов |  Эффективный остеопат 🌏",
+      "handle": "vladimirzhivotov",
+      "url": "https://instagram.com/vladimirzhivotov"
+    },
+    {
+      "sheet_row": 5,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Доктор Анастасия Шагарова",
+      "handle": "dr.shagarova",
+      "url": "https://instagram.com/dr.shagarova"
+    },
+    {
+      "sheet_row": 6,
+      "segment": "Осанка",
+      "name": "АЛЕСЬ УЛИЩЕНКО | НАУКА МОЛОДОСТИ И ДОЛГОЛЕТИЯ",
+      "handle": "dr_ales",
+      "url": "https://instagram.com/dr_ales"
+    },
+    {
+      "sheet_row": 7,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Доктор Шишонин💚Про гипертонию",
+      "handle": "shishonin_official",
+      "url": "https://instagram.com/shishonin_official"
+    },
+    {
+      "sheet_row": 8,
+      "segment": "Осанка",
+      "name": "Анастасия Лунегова | Осанка | Женское здоровье |",
+      "handle": "anastasiya.lunegova",
+      "url": "https://instagram.com/anastasiya.lunegova"
+    },
+    {
+      "sheet_row": 9,
+      "segment": "Осанка",
+      "name": "Ольга Дробышева|Здоровый фитнес",
+      "handle": "fitness_olyarozet",
+      "url": "https://instagram.com/fitness_olyarozet"
+    },
+    {
+      "sheet_row": 10,
+      "segment": "Осанка",
+      "name": "ДЕТСКИЙ ОРТОПЕД Павел Семиченков  | Исправлю НОЖКИ И ОСАНКУ",
+      "handle": "orthoped_semichenkov",
+      "url": "https://instagram.com/orthoped_semichenkov"
+    },
+    {
+      "sheet_row": 11,
+      "segment": "Осанка",
+      "name": "Алёна | Осанка и тело | Фитнес 🤍 ⠀ ⠀  Отёки | живот | ягодицы",
+      "handle": "shirmanovaaa",
+      "url": "https://instagram.com/shirmanovaaa"
+    },
+    {
+      "sheet_row": 12,
+      "segment": "Осанка",
+      "name": "Евстафьев Сергей-Врач/Мануальный терапевт/Реабилитолог-Москва",
+      "handle": "m.d.evstafev",
+      "url": "https://instagram.com/m.d.evstafev"
+    },
+    {
+      "sheet_row": 13,
+      "segment": "Сколиоз",
+      "name": "Оля Кучерова — Создаю Богинь!",
+      "handle": "okucherova_",
+      "url": "https://instagram.com/okucherova_"
+    },
+    {
+      "sheet_row": 14,
+      "segment": "Осанка",
+      "name": "Леля Савосина | врач | фитнес эксперт| антиэйдж | молодость",
+      "handle": "lelyasavosina_rezerv",
+      "url": "https://instagram.com/lelyasavosina_rezerv"
+    },
+    {
+      "sheet_row": 15,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Андрей Богатырев |  Реабилитация в Москве",
+      "handle": "bogatirev_andrey",
+      "url": "https://instagram.com/bogatirev_andrey"
+    },
+    {
+      "sheet_row": 16,
+      "segment": "Осанка",
+      "name": "ОЛЕГ ЛОСКУТОВ | врач-остеопат | Москва",
+      "handle": "doctor_loskutov",
+      "url": "https://instagram.com/doctor_loskutov"
+    },
+    {
+      "sheet_row": 17,
+      "segment": "Сколиоз",
+      "name": "Ортопед | Ирина Очеретина",
+      "handle": "doctor.ocheretina",
+      "url": "https://instagram.com/doctor.ocheretina"
+    },
+    {
+      "sheet_row": 18,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Доктор Евдокименко",
+      "handle": "doctor_evdokimenko",
+      "url": "https://instagram.com/doctor_evdokimenko"
+    },
+    {
+      "sheet_row": 19,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Школа онлайн-фитнеса #Sekta | Тренировки дома",
+      "handle": "sektaschool",
+      "url": "https://instagram.com/sektaschool"
+    },
+    {
+      "sheet_row": 20,
+      "segment": "Осанка",
+      "name": "Anton Alexeev",
+      "handle": "dr.antonalex",
+      "url": "https://instagram.com/dr.antonalex"
+    },
+    {
+      "sheet_row": 21,
+      "segment": "Осанка",
+      "name": "Наталья Попович. Осанка | Ягодицы | Тазовое дно",
+      "handle": "natalyapopovich",
+      "url": "https://instagram.com/natalyapopovich"
+    },
+    {
+      "sheet_row": 22,
+      "segment": "Сколиоз",
+      "name": "Реабилитолог Георгий Темичев",
+      "handle": "dr_temichev",
+      "url": "https://instagram.com/dr_temichev"
+    },
+    {
+      "sheet_row": 23,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Aliaksandra Suslava",
+      "handle": "alexsu_trainer",
+      "url": "https://instagram.com/alexsu_trainer"
+    },
+    {
+      "sheet_row": 24,
+      "segment": "Осанка",
+      "name": "Физический терапевт | Обучение | Биомеханика | Реабилитация",
+      "handle": "trener_orlov",
+      "url": "https://instagram.com/trener_orlov"
+    },
+    {
+      "sheet_row": 25,
+      "segment": "Осанка",
+      "name": "МАССАЖ МАНУАЛЬНАЯ ТЕРАПИЯ РЕАБИЛИТАЦИЯ | ПИТЕР МОСКВА",
+      "handle": "maximtkachenkoo",
+      "url": "https://instagram.com/maximtkachenkoo"
+    },
+    {
+      "sheet_row": 26,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Христина 🤓 НейроКинезиоФитнес",
+      "handle": "stroiu_telo_mechti",
+      "url": "https://instagram.com/stroiu_telo_mechti"
+    },
+    {
+      "sheet_row": 27,
+      "segment": "Осанка",
+      "name": "Владимир Демченко",
+      "handle": "demchenkodr",
+      "url": "https://instagram.com/demchenkodr"
+    },
+    {
+      "sheet_row": 28,
+      "segment": "Осанка",
+      "name": "Валентина Юдакова",
+      "handle": "yudakova_rehab",
+      "url": "https://instagram.com/yudakova_rehab"
+    },
+    {
+      "sheet_row": 29,
+      "segment": "Осанка",
+      "name": "Любовь Жуковская",
+      "handle": "lubov_fitlife",
+      "url": "https://instagram.com/lubov_fitlife"
+    },
+    {
+      "sheet_row": 30,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Роман Сергеевич Гудель Невролог, Москва",
+      "handle": "doctor_gudel",
+      "url": "https://instagram.com/doctor_gudel"
+    },
+    {
+      "sheet_row": 31,
+      "segment": "Сколиоз",
+      "name": "ДМИТРИЙ ГОРКОВСКИЙ | реабилитолог | врач лфк | остеопат",
+      "handle": "dmitry_gorkovsky",
+      "url": "https://instagram.com/dmitry_gorkovsky"
+    },
+    {
+      "sheet_row": 32,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Анна Андронович",
+      "handle": "andronovichanna",
+      "url": "https://instagram.com/andronovichanna"
+    },
+    {
+      "sheet_row": 33,
+      "segment": "Сколиоз",
+      "name": "Сколиолоджик. Лечение сколиоза. Корсеты Шено. SEAS, Шрот",
+      "handle": "scoliologic",
+      "url": "https://instagram.com/scoliologic"
+    },
+    {
+      "sheet_row": 34,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Юлия Голубева. Врач-реабилитолог",
+      "handle": "doc_golubeva",
+      "url": "https://instagram.com/doc_golubeva"
+    },
+    {
+      "sheet_row": 35,
+      "segment": "Сколиоз",
+      "name": "ПЕРСОНАЛЬНЫЙ ТРЕНЕР Юля Кацай",
+      "handle": "yula_kats",
+      "url": "https://instagram.com/yula_kats"
+    },
+    {
+      "sheet_row": 36,
+      "segment": "Сколиоз",
+      "name": "Сколиоз, грыжа диска, стеноз",
+      "handle": "doctorsampiev",
+      "url": "https://instagram.com/doctorsampiev"
+    },
+    {
+      "sheet_row": 37,
+      "segment": "Сколиоз",
+      "name": "ТРЕНИРОВКИ ПРИ СКОЛИОЗЕ",
+      "handle": "yana_healthy_spine",
+      "url": "https://instagram.com/yana_healthy_spine"
+    },
+    {
+      "sheet_row": 38,
+      "segment": "Сколиоз",
+      "name": "Лечение сколиоза | Корсеты Шено | Ставрополь | Арсен Абдуллаев",
+      "handle": "dr.abdullaev.a",
+      "url": "https://instagram.com/dr.abdullaev.a"
+    },
+    {
+      "sheet_row": 39,
+      "segment": "Боль в спине / реабилитация",
+      "name": "Максим Никитин",
+      "handle": "kinesionikitin",
+      "url": "https://instagram.com/kinesionikitin"
+    },
+    {
+      "sheet_row": 40,
+      "segment": "Сколиоз",
+      "name": "Татьяна | Сколиоз",
+      "handle": "tata_vs_scoliosis",
+      "url": "https://instagram.com/tata_vs_scoliosis"
+    },
+    {
+      "sheet_row": 41,
+      "segment": "Сколиоз",
+      "name": "ИРИНА БЕРДЮГИНА | ЛФК | СКОЛИОЗ",
+      "handle": "irina_berdyugina_rehab",
+      "url": "https://instagram.com/irina_berdyugina_rehab"
+    },
+    {
+      "sheet_row": 42,
+      "segment": "Сколиоз",
+      "name": "Пугачёва Наталья/лечение сколиоза/шрот/BSPTS",
+      "handle": "pugacheva.nv",
+      "url": "https://instagram.com/pugacheva.nv"
+    },
+    {
+      "sheet_row": 43,
+      "segment": "Сколиоз",
+      "name": "Специфическая гимнастика, коррекция опорно-двигателього аппарата",
+      "handle": "protelo_eg",
+      "url": "https://instagram.com/protelo_eg"
+    },
+    {
+      "sheet_row": 44,
+      "segment": "Фитнес / смежная тема",
+      "name": "scoliosis",
+      "handle": "scoliosis",
+      "url": "https://instagram.com/scoliosis"
+    },
+    {
+      "sheet_row": 45,
+      "segment": "Сколиоз",
+      "name": "MariaOnishchuk",
+      "handle": "maria_onishchuk_scoliorehab",
+      "url": "https://instagram.com/maria_onishchuk_scoliorehab"
+    },
+    {
+      "sheet_row": 46,
+      "segment": "Фитнес / смежная тема",
+      "name": "тренировки на гибкость и растяжку",
+      "handle": "hochu.shpagat",
+      "url": "https://instagram.com/hochu.shpagat"
+    },
+    {
+      "sheet_row": 47,
+      "segment": "Фитнес / смежная тема",
+      "name": "Павел Барсуков",
+      "handle": "pavel.barsukov",
+      "url": "https://instagram.com/pavel.barsukov"
+    },
+    {
+      "sheet_row": 48,
+      "segment": "Фитнес / смежная тема",
+      "name": "medcab.kz",
+      "handle": "medcab.kz",
+      "url": "https://instagram.com/medcab.kz"
+    },
+    {
+      "sheet_row": 49,
+      "segment": "Фитнес / смежная тема",
+      "name": "biomehanica_deti",
+      "handle": "biomehanica_deti",
+      "url": "https://instagram.com/biomehanica_deti"
+    }
+  ]
+}

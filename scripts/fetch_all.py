@@ -20,6 +20,10 @@ HANDLES = [
     "vash_semeyniy_vrach_gomel", "yanascolio", "instories.app", "dr.abdullaev.a",
     "sergeyletunow", "vi.makarin", "dr__taanya", "drshrutik", "masha.blinova",
 ]
+SHEET = ROOT / "config" / "sheet_competitors.json"
+if SHEET.exists():
+    sheet_handles = [row["handle"] for row in json.loads(SHEET.read_text())["accounts"]]
+    HANDLES = list(dict.fromkeys(HANDLES + sheet_handles))
 KEY_FILE = Path("/Users/ann/viral-tiktok-skills/.env")
 
 
