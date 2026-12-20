@@ -13,6 +13,6 @@
 - `worker/index.js` — интерфейс и серверный API.
 - `scripts/fetch_all.py` — выгрузка исходных данных.
 - `scripts/inject_seed.py`, `scripts/build.sh` — подготовка Worker.
-- `data/*.json` — публичные метрики Reels. Эти файлы не содержат API-ключ.
+- `data/*.json` и `data/*.json.gz.b64` — публичные метрики Reels. Один крупный файл сжат для хранения в GitHub. Эти файлы не содержат API-ключ.
 
 Для локальной сборки: `bash scripts/build.sh`. Для хостинга задайте серверный секрет `SCRAPE_CREATORS_API_KEY`. Входной файл Worker: `dist/server/index.js`.
