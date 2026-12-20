@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 import json
+import base64
+import gzip
 from pathlib import Path
 import sys
 
 source, data_dir, target = map(Path, sys.argv[1:])
 accounts = []
-for path in sorted(data_dir.glob("*.json")):
-    data = json.loads(path.read_text())
+sources = {path.name[:-5]: path for path in data_dir.glob("*.json")}
+for path in data_dir.glob("*.json.gz.b64"):
+    sources.setdefault(path.name[:-12], path)
+for path in sorted(sources.values()):
+    if path.name.endswith(".json.gz.b64"):
+        data = json.loads(gzip.decompress(base64.b64decode(path.read_text())))
+    else:
+        data = json.loads(path.read_text())
     rows = []
     for row in data.get("reels", []):
         rows.append({key: row.get(key) for key in
