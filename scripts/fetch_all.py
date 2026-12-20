@@ -27,6 +27,7 @@ HANDLES = [
     "aidarbabaev", "cvforma", "dr.kirillplatonov", "rehabcentr.medsi",
     "vash_semeyniy_vrach_gomel", "yanascolio", "instories.app", "dr.abdullaev.a",
     "sergeyletunow", "vi.makarin", "dr__taanya", "drshrutik", "masha.blinova",
+    "artem_botanov",
 ]
 SHEET = ROOT / "config" / "sheet_competitors.json"
 if SHEET.exists():
