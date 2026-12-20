@@ -11,6 +11,13 @@ excluded_handles = ({row["handle"] for row in json.loads(exclusions.read_text())
                     if exclusions.exists() else set())
 followers_file = data_dir.parent / "config" / "followers.json"
 followers = json.loads(followers_file.read_text()) if followers_file.exists() else {}
+enrichment_file = data_dir.parent / "config" / "top_enrichment.json"
+if enrichment_file.exists():
+    enrichment = json.loads(enrichment_file.read_text())
+else:
+    enrichment_parts = sorted(enrichment_file.parent.glob("top_enrichment.part*.b64"))
+    enrichment = (json.loads(gzip.decompress(base64.b64decode(
+        "".join(path.read_text() for path in enrichment_parts)))) if enrichment_parts else {})
 sources = {path.name[:-5]: path for path in data_dir.glob("*.json")}
 for path in data_dir.glob("*.json.gz.b64"):
     sources.setdefault(path.name[:-12], path)
@@ -25,8 +32,12 @@ if sources:
             data = json.loads(path.read_text())
         rows = []
         for row in data.get("reels", []):
-            rows.append({key: row.get(key) for key in
-                         ("id", "account", "date", "url", "views", "likes", "comments", "caption")})
+            item = {key: row.get(key) for key in
+                    ("id", "account", "date", "url", "views", "likes", "comments", "caption")}
+            if row["id"] in enrichment:
+                item.update({key: enrichment[row["id"]].get(key) for key in
+                             ("cover_url", "hook", "hook_source", "first_phrase")})
+            rows.append(item)
         account = {"handle": data["handle"], "reels": rows}
         follower = followers.get(data["handle"], {})
         account["followers"] = follower.get("count")
@@ -47,6 +58,10 @@ else:
         if follower:
             account["followers"] = follower.get("count")
             account["followers_updated_at"] = follower.get("updated_at")
+        for row in account.get("reels", []):
+            if row["id"] in enrichment:
+                row.update({key: enrichment[row["id"]].get(key) for key in
+                            ("cover_url", "hook", "hook_source", "first_phrase")})
     if excluded_handles:
         payload = json.dumps(accounts, ensure_ascii=False, separators=(",", ":")).encode()
         packed = base64.b64encode(gzip.compress(payload, compresslevel=9)).decode()

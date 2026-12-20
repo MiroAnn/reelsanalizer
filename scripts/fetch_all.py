@@ -2,6 +2,8 @@
 """Export public Instagram Reels for the competitor radar."""
 import concurrent.futures
 import datetime as dt
+import base64
+import gzip
 import json
 import os
 from pathlib import Path
@@ -13,6 +15,12 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data"
 OUT.mkdir(exist_ok=True)
+PACKED_ARCHIVE = {}
+parts = sorted(OUT.glob("seed.part*.b64"))
+if parts:
+    packed = "".join(path.read_text() for path in parts)
+    PACKED_ARCHIVE = {row["handle"]: row for row in
+                      json.loads(gzip.decompress(base64.b64decode(packed)))}
 SINCE = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
 HANDLES = [
     "dr_ales", "pavel_chetvertakov", "dr_hrabrova", "gj.pilates", "shumilova.fit",
@@ -67,14 +75,17 @@ def fetch(handle, key):
     path = OUT / f"{handle}.json"
     if path.exists():
         previous = json.loads(path.read_text())
-        if previous.get("complete"):
-            return previous
     else:
-        previous = {}
+        archived = PACKED_ARCHIVE.get(handle)
+        previous = ({"handle": handle, "complete": True, "reels": archived["reels"]}
+                    if archived else {})
+    refresh = bool(previous.get("complete"))
+    known_ids = {x["id"] for x in previous.get("reels", [])}
     all_rows = {x["id"]: x for x in previous.get("reels", [])}
-    cursor = previous.get("cursor")
-    pages = previous.get("pages", 0)
+    cursor = None if refresh else previous.get("cursor")
+    pages = 0 if refresh else previous.get("pages", 0)
     old_count = 0
+    overlap_count = 0
     seen = set()
     error = None
     for _ in range(150):
@@ -102,15 +113,19 @@ def fetch(handle, key):
             break
         batch = [clean(item, handle) for item in payload.get("items") or []]
         batch = [row for row in batch if row and row["id"]]
+        overlap_count += sum(row["id"] in known_ids for row in batch)
         for row in batch:
             all_rows[row["id"]] = row
         pages += 1
         cursor = (payload.get("paging_info") or {}).get("max_id")
         ordered = sorted(all_rows.values(), key=lambda row: row["date"], reverse=True)
         old_count = sum(row["date"] < SINCE.isoformat() for row in ordered)
-        complete = bool(old_count >= 10 or not (payload.get("paging_info") or {}).get("more_available") or not cursor or not batch)
+        complete = bool((refresh and overlap_count >= 10) or
+                        (not refresh and old_count >= 10) or
+                        not (payload.get("paging_info") or {}).get("more_available") or not cursor or not batch)
         result = {"handle": handle, "complete": complete, "pages": pages,
-                  "cursor": cursor, "reels": ordered, "error": None}
+                  "cursor": cursor, "reels": ordered, "error": None,
+                  "last_checked_at": dt.datetime.now(dt.timezone.utc).isoformat()}
         path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         if complete:
             return result
@@ -119,7 +134,8 @@ def fetch(handle, key):
             break
         seen.add(cursor)
     result = {"handle": handle, "complete": False, "pages": pages,
-              "cursor": cursor, "reels": sorted(all_rows.values(), key=lambda x: x["date"], reverse=True), "error": error}
+              "cursor": cursor, "reels": sorted(all_rows.values(), key=lambda x: x["date"], reverse=True), "error": error,
+              "last_checked_at": dt.datetime.now(dt.timezone.utc).isoformat()}
     path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return result
 
