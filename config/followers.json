@@ -194,5 +194,29 @@
   "artem_botanov": {
     "count": 10793,
     "updated_at": "2026-12-20T15:22:08.216596+00:00"
+  },
+  "frambini": {
+    "count": 59993,
+    "updated_at": "2026-12-21T06:53:57.995985+00:00"
+  },
+  "sn_mintt": {
+    "count": 3259,
+    "updated_at": "2026-12-21T06:54:05.443956+00:00"
+  },
+  "sn_wlineeee": {
+    "count": 6955,
+    "updated_at": "2026-12-21T06:53:57.132656+00:00"
+  },
+  "sofi.beoma": {
+    "count": null,
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://api.scrapecreators.com/v1/instagram/profile?handle=sofi.beoma&trim=true&cache_max_age=1d"
+  },
+  "sofi.v.shocke": {
+    "count": 4117,
+    "updated_at": "2026-12-21T06:54:00.843829+00:00"
+  },
+  "pusy.beauty": {
+    "count": 150800,
+    "updated_at": "2026-12-21T06:53:58.936415+00:00"
   }
 }

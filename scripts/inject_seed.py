@@ -82,7 +82,8 @@ if other_files:
         follower = followers.get(data["handle"], {})
         other_accounts.append({"handle": data["handle"], "reels": rows,
                                "followers": follower.get("count"),
-                               "followers_updated_at": follower.get("updated_at")})
+                               "followers_updated_at": follower.get("updated_at"),
+                               "source_error": bool(data.get("error") and not rows)})
 else:
     other_parts = sorted(data_dir.glob("other.part*.b64"))
     other_accounts = (json.loads(gzip.decompress(base64.b64decode(
