@@ -218,5 +218,9 @@
   "pusy.beauty": {
     "count": 150800,
     "updated_at": "2026-12-21T06:53:58.936415+00:00"
+  },
+  "berkut.liza": {
+    "count": null,
+    "error": "HTTPError: 404 Client Error: Not Found for url: https://api.scrapecreators.com/v1/instagram/profile?handle=berkut.liza&trim=true&cache_max_age=1d"
   }
 }
